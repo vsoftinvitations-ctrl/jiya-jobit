@@ -167,7 +167,7 @@ export const GuestbookCard: React.FC = () => {
                 }}
                 aria-invalid={errors.name ? "true" : "false"}
                 aria-describedby={errors.name ? nameErrorId : undefined}
-                placeholder="Enter your name*"
+                placeholder="Enter your name"
                 className={`wedding-input w-full rounded-xl border px-3.5 py-2 text-base bg-white text-[#3A2E2B] placeholder:text-[#5C534E]/70 min-h-[44px] ${
                   errors.name ? "user-invalid-fallback border-[#b42318]" : "border-[#3A2E2B]/30"
                 }`}
@@ -208,7 +208,7 @@ export const GuestbookCard: React.FC = () => {
                 }}
                 aria-invalid={errors.wishes ? "true" : "false"}
                 aria-describedby={errors.wishes ? wishesErrorId : undefined}
-                placeholder="Enter your wishes*"
+                placeholder="Enter your wishes"
                 className={`wedding-input w-full rounded-xl border px-3.5 py-2 text-base bg-white text-[#3A2E2B] placeholder:text-[#5C534E]/70 min-h-[84px] resize-y ${
                   errors.wishes ? "user-invalid-fallback border-[#b42318]" : "border-[#3A2E2B]/30"
                 }`}
