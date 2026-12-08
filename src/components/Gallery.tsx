@@ -4,18 +4,39 @@ import { X, ZoomIn, ChevronLeft, ChevronRight } from "lucide-react";
 
 const galleryPhotos = [
   {
-    src: "/images/bride.png",
-    alt: "Jobit & Jiya - Moments of Love",
-    caption: "The Journey Begins",
+    src: "/images/639235E5-FE20-4235-98A4-0FA0E85795B7.jpeg",
+    alt: "Jobit & Jiya - Hand in Hand",
+    caption: "Hand in Hand",
     tag: "01",
-    objectPosition: "object-[35%_72%]",
+    objectPosition: "object-[center_55%]",
   },
   {
-    src: "/images/church_art.png",
-    alt: "St. John Maria Vianney Church, Panikankudy",
-    caption: "Sacred Ceremony Venue",
+    src: "/images/0221CF51-A399-4BDA-94DA-B7A304FA9128.jpeg",
+    alt: "Jobit & Jiya - Nature Portrait",
+    caption: "Cherished Moments",
     tag: "02",
-    objectPosition: "object-center",
+    objectPosition: "object-[center_72%]",
+  },
+  {
+    src: "/images/92178A34-DD87-4C44-9411-463FE1750CB8.jpeg",
+    alt: "Jobit & Jiya - Dance of Love",
+    caption: "Joy in Every Step",
+    tag: "03",
+    objectPosition: "object-[center_60%]",
+  },
+  {
+    src: "/images/09D79C5D-389C-448A-B8A9-783952CB996C.jpeg",
+    alt: "Jobit & Jiya - Moments of Joy",
+    caption: "The Journey Begins",
+    tag: "04",
+    objectPosition: "object-[center_62%]",
+  },
+  {
+    src: "/images/B073DE83-81A6-49F3-973F-35DC5AD0C31B.jpeg",
+    alt: "Jobit & Jiya - Forever Together",
+    caption: "Forever Together",
+    tag: "05",
+    objectPosition: "object-[center_52%]",
   },
 ];
 

@@ -183,7 +183,7 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({
         <img
           src="/images/2.jpeg"
           alt={weddingData.couple.bride}
-          className="w-full h-full object-cover object-[center_65%] opacity-100 filter brightness-100 transition-all duration-500"
+          className="w-full h-full object-cover object-[center_55%] opacity-100 filter brightness-100 transition-all duration-500"
         />
         {/* Soft Bottom-Only Gradient Overlay (Top to middle is 100% clear; down side has soft fade for button & text) */}
         <div className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-b from-transparent via-[#FAF7F2]/40 to-[#FAF7F2]/90 pointer-events-none" />

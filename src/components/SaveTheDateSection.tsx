@@ -90,6 +90,7 @@ export const SaveTheDateCard: React.FC = () => {
   const [note, setNote] = useState(rsvp?.note ?? "");
   const [nameError, setNameError] = useState("");
   const [justSubmitted, setJustSubmitted] = useState(false);
+  const [lastWhatsappUrl, setLastWhatsappUrl] = useState("");
 
   const calendarMeta = useMemo(() => {
     const datePart = weddingData.wedding.rawDate.split("T")[0];
@@ -211,6 +212,28 @@ export const SaveTheDateCard: React.FC = () => {
 
     setRsvp(entry);
     setJustSubmitted(true);
+
+    const statusLine =
+      entry.attending === "yes"
+        ? `Joyfully Joining (${entry.guests} ${entry.guests === 1 ? "Guest" : "Guests"})`
+        : "Unable to Join";
+    const lines = [
+      `*Wedding RSVP for ${weddingData.couple.brideShort} & ${weddingData.couple.groomShort}* \u{1F90D}`,
+      "",
+      `*Name:* ${entry.name}`,
+      `*Presence:* ${statusLine}`,
+    ];
+    if (entry.note) {
+      lines.push("", `\u{1F48C} *Notes:* ${entry.note}`);
+    }
+
+    const whatsappUrl = `https://api.whatsapp.com/send?phone=${weddingData.whatsappNumber}&text=${encodeURIComponent(lines.join("\n"))}`;
+    setLastWhatsappUrl(whatsappUrl);
+
+    const opened = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    if (!opened) {
+      window.location.assign(whatsappUrl);
+    }
   };
 
   return (
@@ -220,46 +243,46 @@ export const SaveTheDateCard: React.FC = () => {
       viewport={{ once: true }}
       transition={{ duration: 0.8 }}
       aria-labelledby={headingId}
-      className="paper-card rounded-2xl border border-[#C5A059]/40 p-6 sm:p-8 shadow-xl relative overflow-hidden flex flex-col justify-between text-center h-full"
+      className="paper-card rounded-2xl border border-[#C5A059]/40 p-5 sm:p-6 shadow-xl relative overflow-hidden flex flex-col justify-between text-center h-full"
     >
-      <div className="absolute inset-3 border border-[#C5A059]/25 rounded-xl pointer-events-none" />
+      <div className="absolute inset-2 border border-[#C5A059]/25 rounded-xl pointer-events-none" />
 
       <div className="relative z-10 flex flex-col h-full justify-between">
         <div>
-          <div className="mb-6">
-            <p className="text-xs tracking-[0.3em] text-[#C5A059] font-medium uppercase mb-2">
+          <div className="mb-4">
+            <p className="text-[10px] tracking-[0.28em] text-[#C5A059] font-medium uppercase mb-1">
               Save The Date
             </p>
             <h2
               id={headingId}
-              className="font-serif text-2xl sm:text-3xl text-[#3A2E2B] font-semibold tracking-wide uppercase"
+              className="font-serif text-xl sm:text-2xl text-[#3A2E2B] font-semibold tracking-wide uppercase"
             >
               MARK YOUR CALENDAR
             </h2>
-            <div className="w-14 h-[1px] bg-[#C5A059] mx-auto mt-3" />
+            <div className="w-10 h-[1px] bg-[#C5A059] mx-auto mt-2" />
           </div>
 
-          <p className="font-serif text-lg sm:text-xl font-semibold tracking-[0.2em] text-[#3A2E2B] uppercase mb-4">
+          <p className="font-serif text-base sm:text-lg font-semibold tracking-[0.18em] text-[#3A2E2B] uppercase mb-2.5">
             {calendarMeta.monthLabel}
           </p>
 
           {/* Month Grid */}
-          <div className="bg-[#FAF7F2]/80 border border-[#C5A059]/30 rounded-xl p-4 sm:p-5 mb-6">
-            <div className="grid grid-cols-7 gap-1 sm:gap-2 mb-3">
+          <div className="bg-[#FAF7F2]/80 border border-[#C5A059]/30 rounded-xl p-3 sm:p-3.5 mb-4">
+            <div className="grid grid-cols-7 gap-1 mb-2">
               {WEEKDAYS.map((day) => (
                 <span
                   key={day}
-                  className="text-[11px] sm:text-xs font-semibold tracking-wider text-[#C5A059] uppercase"
+                  className="text-[10px] sm:text-[11px] font-semibold tracking-wider text-[#C5A059] uppercase"
                 >
                   {day}
                 </span>
               ))}
             </div>
 
-            <div className="grid grid-cols-7 gap-y-2 gap-x-1 sm:gap-2 items-center justify-items-center">
+            <div className="grid grid-cols-7 gap-y-1 gap-x-1 items-center justify-items-center">
               {calendarMeta.cells.map((dayNumber, idx) => {
                 if (dayNumber === null) {
-                  return <span key={`empty-${idx}`} aria-hidden="true" className="h-9 w-9" />;
+                  return <span key={`empty-${idx}`} aria-hidden="true" className="h-7 w-7" />;
                 }
 
                 const isWeddingDay = dayNumber === calendarMeta.weddingDay;
@@ -269,13 +292,13 @@ export const SaveTheDateCard: React.FC = () => {
                     <div
                       key={dayNumber}
                       aria-label={`${weddingData.wedding.date} — Wedding Day`}
-                      className="relative flex items-center justify-center h-9 w-9 sm:h-10 sm:w-10"
+                      className="relative flex items-center justify-center h-7 w-7 sm:h-8 sm:w-8"
                     >
                       <Heart
                         aria-hidden="true"
-                        className="w-9 h-9 sm:w-10 sm:h-10 text-[#3A2E2B] fill-[#3A2E2B] drop-shadow-sm"
+                        className="w-7 h-7 sm:w-8 sm:h-8 text-[#3A2E2B] fill-[#3A2E2B] drop-shadow-sm"
                       />
-                      <span className="absolute inset-0 flex items-center justify-center text-xs sm:text-sm font-bold text-[#FAF7F2] pb-0.5">
+                      <span className="absolute inset-0 flex items-center justify-center text-[11px] sm:text-xs font-bold text-[#FAF7F2] pb-0.5">
                         {dayNumber}
                       </span>
                     </div>
@@ -285,7 +308,7 @@ export const SaveTheDateCard: React.FC = () => {
                 return (
                   <span
                     key={dayNumber}
-                    className="flex items-center justify-center h-9 w-9 text-sm sm:text-base font-serif text-[#3A2E2B]/85"
+                    className="flex items-center justify-center h-7 w-7 text-xs sm:text-sm font-serif text-[#3A2E2B]/85"
                   >
                     {dayNumber}
                   </span>
@@ -297,12 +320,12 @@ export const SaveTheDateCard: React.FC = () => {
 
         <div>
           {/* Add to Calendar Toggle & Options */}
-          <div className="mb-5">
+          <div className="mb-3.5">
             <button
               type="button"
               aria-expanded={calendarMenuOpen}
               onClick={() => setCalendarMenuOpen((open) => !open)}
-              className="inline-flex items-center gap-1.5 font-serif text-base sm:text-lg text-[#3A2E2B] underline underline-offset-4 decoration-[#C5A059] hover:text-[#C5A059] transition-colors cursor-pointer py-1.5 px-2"
+              className="inline-flex items-center gap-1.5 font-serif text-sm sm:text-base text-[#3A2E2B] underline underline-offset-4 decoration-[#C5A059] hover:text-[#C5A059] transition-colors cursor-pointer py-1 px-2"
             >
               <CalendarPlus className="w-4 h-4 text-[#C5A059]" />
               <span>Add to Calendar</span>
@@ -337,13 +360,13 @@ export const SaveTheDateCard: React.FC = () => {
             )}
           </div>
 
-          {/* Confirm Attendance Button */}
+          {/* Confirm Presence Button */}
           <button
             type="button"
             onClick={openModal}
-            className="w-full max-w-xs mx-auto inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-[#3A2E2B] text-[#FAF7F2] border border-[#C5A059]/50 font-medium text-xs sm:text-sm tracking-[0.2em] uppercase shadow-lg hover:bg-[#C5A059] hover:text-white active:scale-[0.99] transition-all duration-300 cursor-pointer min-h-[48px]"
+            className="w-full max-w-[240px] mx-auto inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-[#3A2E2B] text-[#FAF7F2] border border-[#C5A059]/50 font-medium text-xs tracking-[0.18em] uppercase shadow-md hover:bg-[#C5A059] hover:text-white active:scale-[0.99] transition-all duration-300 cursor-pointer min-h-[44px]"
           >
-            {rsvp ? "Update Attendance" : "Confirm Attendance"}
+            {rsvp ? "Update Presence" : "Confirm Presence"}
           </button>
 
           {rsvp && (
@@ -362,7 +385,7 @@ export const SaveTheDateCard: React.FC = () => {
         </div>
       </div>
 
-      {/* Native Accessible Modal Dialog for Confirm Attendance */}
+      {/* Native Accessible Modal Dialog for Confirm Presence */}
       <dialog
         ref={dialogRef}
         aria-labelledby={dialogTitleId}
@@ -381,13 +404,13 @@ export const SaveTheDateCard: React.FC = () => {
               id={dialogTitleId}
               className="font-serif text-2xl sm:text-3xl font-semibold text-[#3A2E2B]"
             >
-              Confirm Attendance
+              Confirm Presence
             </h1>
           </div>
           <button
             type="button"
             onClick={closeModal}
-            aria-label="Close attendance dialog"
+            aria-label="Close presence dialog"
             className="p-2 rounded-full text-[#5C534E] hover:text-[#3A2E2B] hover:bg-[#FAF7F2] transition-colors cursor-pointer min-w-[40px] min-h-[40px] flex items-center justify-center"
           >
             <X className="w-5 h-5" />
@@ -407,6 +430,17 @@ export const SaveTheDateCard: React.FC = () => {
                 ? `We look forward to celebrating with you (${rsvp.guests} ${rsvp.guests === 1 ? "guest" : "guests"}).`
                 : "Thank you for letting us know. You will be in our thoughts and prayers."}
             </p>
+            {lastWhatsappUrl && (
+              <a
+                href={lastWhatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#3A2E2B] underline underline-offset-4 decoration-[#C5A059] hover:text-[#C5A059] transition-colors"
+              >
+                <span>Open WhatsApp</span>
+                <ExternalLink className="w-3.5 h-3.5 text-[#C5A059]" />
+              </a>
+            )}
             <div className="pt-2 flex flex-col sm:flex-row gap-2.5 justify-center">
               <button
                 type="button"
@@ -465,7 +499,7 @@ export const SaveTheDateCard: React.FC = () => {
 
             <fieldset className="space-y-2">
               <legend className="text-xs font-semibold tracking-wider uppercase text-[#3A2E2B] mb-1">
-                Will you be attending?
+                Will you be joining us?
               </legend>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <label className="flex items-center gap-2.5 p-3 rounded-lg border border-[#C5A059]/40 bg-white cursor-pointer min-h-[48px]">
@@ -477,7 +511,7 @@ export const SaveTheDateCard: React.FC = () => {
                     onChange={() => setAttending("yes")}
                     className="accent-[#3A2E2B] w-4 h-4"
                   />
-                  <span className="text-sm text-[#3A2E2B]">Joyfully Attending</span>
+                  <span className="text-sm text-[#3A2E2B]">Joyfully Joining</span>
                 </label>
                 <label className="flex items-center gap-2.5 p-3 rounded-lg border border-[#C5A059]/40 bg-white cursor-pointer min-h-[48px]">
                   <input
@@ -488,7 +522,7 @@ export const SaveTheDateCard: React.FC = () => {
                     onChange={() => setAttending("no")}
                     className="accent-[#3A2E2B] w-4 h-4"
                   />
-                  <span className="text-sm text-[#3A2E2B]">Unable to Attend</span>
+                  <span className="text-sm text-[#3A2E2B]">Unable to Join</span>
                 </label>
               </div>
             </fieldset>
@@ -522,16 +556,15 @@ export const SaveTheDateCard: React.FC = () => {
                 htmlFor={noteId}
                 className="block text-xs font-semibold tracking-wider uppercase text-[#3A2E2B] mb-1.5"
               >
-                Phone or Note (Optional)
+                Notes
               </label>
               <input
                 id={noteId}
                 name="note"
                 type="text"
-                autoComplete="tel"
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                placeholder="Phone number or message for the couple"
+                placeholder="Add a note or message for the couple"
                 className="wedding-input w-full rounded-lg border border-[#C5A059]/50 px-3.5 py-2.5 text-base bg-white text-[#3A2E2B] placeholder:text-[#5C534E]/60 min-h-[48px]"
               />
             </div>
@@ -548,7 +581,7 @@ export const SaveTheDateCard: React.FC = () => {
                 type="submit"
                 className="px-7 py-3 rounded-full bg-[#3A2E2B] text-[#FAF7F2] text-xs tracking-widest uppercase font-medium hover:bg-[#C5A059] transition-colors cursor-pointer min-h-[48px]"
               >
-                Confirm RSVP
+                Send
               </button>
             </div>
           </form>

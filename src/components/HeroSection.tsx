@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { weddingData } from "../data/weddingData";
 
 const heroImages = [
-  { src: "/images/2.jpeg", objectPosition: "object-[center_65%]" },
+  { src: "/images/2.jpeg", objectPosition: "object-[center_55%]" },
   { src: "/images/bride.png", objectPosition: "object-[35%_72%]" },
 ];
 
