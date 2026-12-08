@@ -11,7 +11,7 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ autoStart = false }) =
   useEffect(() => {
     audioRef.current = new Audio("/song1.mp3");
     audioRef.current.loop = true;
-    audioRef.current.volume = 0.7;
+    audioRef.current.volume = 0.25;
 
     if (autoStart) {
       audioRef.current

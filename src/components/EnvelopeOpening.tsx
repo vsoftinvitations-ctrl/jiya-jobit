@@ -69,7 +69,7 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({
     try {
       const audio = new Audio("/song1.mp3");
       audio.loop = true;
-      audio.volume = 0.7;
+      audio.volume = 0.25;
       audio.play().catch((err) => console.warn("Audio play error:", err));
     } catch (err) {
       console.warn("Audio play error:", err);
