@@ -67,7 +67,7 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({
 
     // Play background audio automatically on tap
     try {
-      const audio = new Audio("/music.mp3");
+      const audio = new Audio("/song1.mp3");
       audio.loop = true;
       audio.volume = 0.7;
       audio.play().catch((err) => console.warn("Audio play error:", err));

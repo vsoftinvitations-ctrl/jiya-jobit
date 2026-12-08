@@ -9,7 +9,7 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ autoStart = false }) =
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    audioRef.current = new Audio("/music.mp3");
+    audioRef.current = new Audio("/song1.mp3");
     audioRef.current.loop = true;
     audioRef.current.volume = 0.7;
 
